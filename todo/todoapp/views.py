@@ -3,6 +3,10 @@ from .models import Task
 from .forms import TaskForm
 
 # Create your views here.
+
+
+def landing(request):
+    return render(request,"landing.html")
 def task_list(request):
     tasks = Task.objects.all()
     form = TaskForm()
@@ -16,6 +20,7 @@ def task_list(request):
 
 def task_update(request, pk):
     task = Task.objects.get(id=pk)
+    tasks = Task.objects.all()
     form = TaskForm(instance=task)
     if request.method == 'POST':
         form = TaskForm(request.POST, instance=task)
@@ -23,7 +28,7 @@ def task_update(request, pk):
             form.save()
             return redirect("task-list")
             
-    context = {"form": form}
+    context = {"form": form, "tasks": tasks, "updating": True}
     return render(request, "task_list.html", context)
 
 def task_delete(request, pk):

@@ -3,7 +3,8 @@ from . import views
 
 
 urlpatterns = [
-    path("", views.task_list, name="task-list"),
+    path("",views.landing, name="landing"),
+    path("taskview", views.task_list, name="task-list"),
     path("task/<int:pk>/update", views.task_update, name="task-update"),
     path("task/<int:pk>/delete", views.task_delete, name="task-delete")
     

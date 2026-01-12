@@ -4,17 +4,22 @@
 {% block content %}
 
 <div class="delete-container">
-    <p>Are you sure want to delete</p>
-    <h4>"{{task.title}}"</h4>
-    <div class="btn-container">
-        <a href="{% url 'task-list' %}">
-            <button class="btn-cancel">Cancel</button>
+    <div class="mb-4">
+        <i class="fa-solid fa-circle-exclamation fa-4x text-danger mb-3"></i>
+        <h2 class="fw-bold">Delete Task?</h2>
+        <p>Are you sure you want to delete the task <strong>"{{task.title}}"</strong>? This action cannot be undone.</p>
+    </div>
+    
+    <div class="d-flex justify-content-center align-items-center gap-3">
+        <a href="{% url 'task-list' %}" class="btn-cancel">
+            Cancel
         </a>
-        <form action="" method='POST'>
+        <form action="" method='POST' class="m-0">
             {% csrf_token %}
-            <button class="btn-delete">Delete</button>
+            <button type="submit" class="btn-delete">
+                Confirm Delete
+            </button>
         </form>
-
     </div>
 </div>
 

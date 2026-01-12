@@ -3,52 +3,53 @@
 {% block content %}
 
 <div class="todo-container">
-    <div class="todo-search">
-        <form action="" method="POST">
+    <div class="mb-4">
+        <h2 class="fw-bold">{% if updating %}Update Task{% else %}My Tasks{% endif %}</h2>
+        <p class="text-muted">{% if updating %}Modify your task details below.{% else %}Manage your daily goals and stay productive.{% endif %}</p>
+    </div>
 
-            {% comment %} <input type="text" placeholder="Enter Todo" /> {% endcomment %}
+    <div class="todo-search mb-4">
+        <form action="" method="POST">
             {% csrf_token %}
-            {{form.title}}
-            <button>Add</button>
+            <div class="flex-grow-1">
+                {{form.title}}
+            </div>
+            <button type="submit">
+                <i class="fa-solid {% if updating %}fa-save{% else %}fa-plus{% endif %} me-2"></i>{% if updating %}Update{% else %}Add Task{% endif %}
+            </button>
+            {% if updating %}
+                <a href="{% url 'task-list' %}" class="btn btn-light ms-2" style="height: 55px; line-height: 40px; border-radius: 12px; padding: 0 20px;">Cancel</a>
+            {% endif %}
         </form>
     </div>
 
     <div class="todo-list">
-
-
-        {% for task in tasks %}
-
-        <div class="todo-list-item">
-            <div class="task">
-                <input type="checkbox" />
-                <p>{{task.title}}</p>
-            </div>
-
-            <div class="btn-container">
-                <div class="edit">
-                    <a href="{% url 'task-update' task.id %}">
-                        <i class="fa-solid fa-pen-to-square"></i>
-                    </a>
+        {% if tasks %}
+            {% for task in tasks %}
+            <div class="todo-list-item">
+                <div class="task">
+                    <input type="checkbox" {% if task.completed %}checked{% endif %} />
+                    <p {% if task.completed %}style="text-decoration: line-through; opacity: 0.6;"{% endif %}>
+                        {{task.title}}
+                    </p>
                 </div>
-                <div class="del">
-                    <a href="{% url 'task-delete' task.id %}">
-                        <i class="fa-solid fa-trash-can"></i>
+
+                <div class="btn-container">
+                    <a href="{% url 'task-update' task.id %}" class="edit" title="Edit Task">
+                        <i class="fa-solid fa-pen"></i>
+                    </a>
+                    <a href="{% url 'task-delete' task.id %}" class="del" title="Delete Task">
+                        <i class="fa-solid fa-trash"></i>
                     </a>
                 </div>
             </div>
-        </div>
-
-        {% endfor %}
-
-
-
-
-
-
-
-
-
-
+            {% endfor %}
+        {% else %}
+            <div class="p-5 text-center">
+                <i class="fa-solid fa-clipboard-list fa-3x mb-3" style="opacity: 0.2;"></i>
+                <p class="text-muted">No tasks yet. Add one above!</p>
+            </div>
+        {% endif %}
     </div>
 </div>
 
